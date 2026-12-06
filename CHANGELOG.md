@@ -2,6 +2,26 @@
 
 All notable changes to VoiZip. Each version is also published as a [GitHub Release](https://github.com/mojahid2021/VoiZip/releases), which the website reads.
 
+## 2.1.3 - 2026-12-06
+
+### Highlights
+- **Google Play Beta Onboarding**: Replaced the Recents Telegram banner with a dismissible **Google Play Beta** banner leading to a dedicated, accessible 2-step guide (`PlayBetaFragment`) with direct links and copyable URLs for joining the testers Google Group, installing from Google Play Store, and joining the official Telegram group for help and feedback (with English and Bengali localization).
+- **System-Style Incoming & Post-Call Experience**: Added `CallScreenState` so incoming call presentation mimics the system phone app—suppressing heads-up banners while the call screen is in front, falling back to a heads-up notification after a 2.5s launch timeout if blocked by the OEM, and using install-source-aware defaults (`Compatibility.isInstalledFromPlayStore`) for `fullScreenIncomingCall` plus Samsung "sleeping apps" guidance. Closed the SIM call screen immediately for missed, declined, or unanswered calls and showed the post-call summary screen only for connected calls.
+- **Redesigned Call, DTMF & Contact Screens**: Redesigned the unified call screen (`SimCallActivity`) with top status bar, tile controls, caller photo, action dialogs, and post-call summary stats; redesigned the in-call DTMF numpad bottom sheet with live digit display, collapse, and hang-up controls; redesigned the contact details screen (`ContactFragment`) with call insights, emails, notes, and caller blocking; and unified unsaved call log peer details into `ContactFragment` (removing `HistoryFragment`).
+- **AMOLED Dark Theme & Touch Feedback**: Switched dark mode to a pure black AMOLED palette with updated system bar styling, and added bounded ripple touch feedback across buttons, segments, cards, icons, and FABs with outline clipping on rounded containers.
+
+### Reliability, Performance & Privacy
+- **Network-Aware SIP & Service Hardening**: Paused SIP registrations, retries, and keep-alive alarms while offline with automatic recovery when connectivity returns; hardened foreground services, concurrency, and null-safety, and improved startup and logging performance.
+- **Faster Lists & Avatar Loading**: Improved list scrolling and search performance with debounced filtering, stale-result guards, smarter `DiffUtil` comparisons, and cached avatar loading.
+- **Privacy, Crashlytics & Code Cleanup**: Redacted PII from application logs, routed app logs into the Crashlytics log buffer when enabled, and removed legacy call and conference UI components.
+- **Build & Tooling**: Renamed `PJSIP_TAG` to `PJSIP_BRANCH` in `tools/pjsip/build.sh` and updated `docs/PJSIP_BUILD_GUIDE.md`.
+
+## 2.1.2 - 2026-12-06
+
+### Play Store Readiness & Compatibility
+- **Lowered Minimum Android Version**: Lowered `minSdk` to 26 (Android 8.0+), added `x86_64` ABI support, and enabled full native debug symbols (`debugSymbolLevel = "FULL"`) for Play Console crash/ANR symbolication.
+- **Google Play In-App Updates**: Replaced the GitHub self-updater and `UpdatesFragment` with Google Play In-App Updates (`AppUpdater` flexible & immediate flows).
+- **Privacy Policy & Store Declarations**: Added an in-app Privacy Policy link on the Help screen (`docs/PRIVACY_POLICY.md`), configured Crashlytics native symbol upload, made `android.hardware.telephony` optional, and added `docs/PLAY_STORE.md` and `docs/PLAY_CONSOLE_GUIDE.md`.
 
 ## 2.1.0 - 2026-11-23
 
